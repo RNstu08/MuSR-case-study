@@ -1,0 +1,77 @@
+{
+  "flagged": [
+    {
+      "title": "Freelancer with training expense",
+      "scenario": "freelancer_training",
+      "expected": 93542.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    },
+    {
+      "title": "Employee commuting allowance (placeholder mapping)",
+      "scenario": "employee_commute",
+      "expected": 77985.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    },
+    {
+      "title": "Freelancer with training expense",
+      "scenario": "freelancer_training",
+      "expected": 64892.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    },
+    {
+      "title": "Employee commuting allowance (placeholder mapping)",
+      "scenario": "employee_commute",
+      "expected": 45503.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    },
+    {
+      "title": "Freelancer with training expense",
+      "scenario": "freelancer_training",
+      "expected": 71462.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    },
+    {
+      "title": "Employee commuting allowance (placeholder mapping)",
+      "scenario": "employee_commute",
+      "expected": 27829.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    },
+    {
+      "title": "Freelancer with training expense",
+      "scenario": "freelancer_training",
+      "expected": 35758.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    },
+    {
+      "title": "Employee commuting allowance (placeholder mapping)",
+      "scenario": "employee_commute",
+      "expected": 25921.0,
+      "found_numbers": [],
+      "keyword_hits": [
+        "is "
+      ]
+    }
+  ],
+  "n_cases": 13
+}

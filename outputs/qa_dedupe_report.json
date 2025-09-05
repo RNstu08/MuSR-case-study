@@ -1,0 +1,87 @@
+{
+  "pairs": [
+    {
+      "i": 0,
+      "j": 3,
+      "similarity": 0.956,
+      "title_i": "Freelancer with training expense",
+      "title_j": "Freelancer with training expense",
+      "scenario_i": "freelancer_training",
+      "scenario_j": "freelancer_training"
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "similarity": 0.961,
+      "title_i": "Freelancer with training expense",
+      "title_j": "Freelancer with training expense",
+      "scenario_i": "freelancer_training",
+      "scenario_j": "freelancer_training"
+    },
+    {
+      "i": 0,
+      "j": 9,
+      "similarity": 0.947,
+      "title_i": "Freelancer with training expense",
+      "title_j": "Freelancer with training expense",
+      "scenario_i": "freelancer_training",
+      "scenario_j": "freelancer_training"
+    },
+    {
+      "i": 1,
+      "j": 10,
+      "similarity": 0.924,
+      "title_i": "Employee commuting allowance (placeholder mapping)",
+      "title_j": "Employee commuting allowance (placeholder mapping)",
+      "scenario_i": "employee_commute",
+      "scenario_j": "employee_commute"
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "similarity": 0.961,
+      "title_i": "Freelancer with training expense",
+      "title_j": "Freelancer with training expense",
+      "scenario_i": "freelancer_training",
+      "scenario_j": "freelancer_training"
+    },
+    {
+      "i": 3,
+      "j": 9,
+      "similarity": 0.942,
+      "title_i": "Freelancer with training expense",
+      "title_j": "Freelancer with training expense",
+      "scenario_i": "freelancer_training",
+      "scenario_j": "freelancer_training"
+    },
+    {
+      "i": 4,
+      "j": 7,
+      "similarity": 0.97,
+      "title_i": "Employee commuting allowance (placeholder mapping)",
+      "title_j": "Employee commuting allowance (placeholder mapping)",
+      "scenario_i": "employee_commute",
+      "scenario_j": "employee_commute"
+    },
+    {
+      "i": 6,
+      "j": 9,
+      "similarity": 0.947,
+      "title_i": "Freelancer with training expense",
+      "title_j": "Freelancer with training expense",
+      "scenario_i": "freelancer_training",
+      "scenario_j": "freelancer_training"
+    },
+    {
+      "i": 8,
+      "j": 11,
+      "similarity": 0.946,
+      "title_i": "Mixed income with side expense",
+      "title_j": "Mixed income with side expense",
+      "scenario_i": "mixed_income",
+      "scenario_j": "mixed_income"
+    }
+  ],
+  "n_cases": 13,
+  "threshold": 0.9
+}

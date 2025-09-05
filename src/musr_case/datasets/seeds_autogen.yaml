@@ -1,0 +1,224 @@
+created_at: '2025-09-04T20:33:54.689456+00:00'
+count: 13
+cases:
+- id: case_876c0ecc
+  jurisdiction: DE
+  tax_year: 2023
+  title: Freelancer with training expense
+  narrative: A freelancer earned €105163. Training cost €713. Is the training job-related?
+    Yes.
+  question: Compute taxable income and state whether training is deductible.
+  inputs:
+    gross_income: 105163
+    training_cost: 713
+    is_training_job_related: true
+  meta:
+    difficulty: easy
+    scenario: freelancer_training
+- id: case_dc19fc39
+  jurisdiction: DE
+  tax_year: 2023
+  title: Employee commuting allowance (placeholder mapping)
+  narrative: An employee earned €92609. Commute is 38 km one-way 163 workdays/year.
+    Commuting rate assumed €0.30/km.
+  question: Compute taxable income under the placeholder commute mapping (later replace
+    with commute rules).
+  inputs:
+    gross_income: 92609
+    training_cost: 3716
+    is_training_job_related: true
+  meta:
+    difficulty: medium
+    scenario: employee_commute
+    commute_inputs:
+      distance_km_one_way: 38
+      work_days: 163
+      rate_per_km: 0.3
+      raw_commute_allowance: 3716.3999999999996
+- id: case_ade37ba0
+  jurisdiction: DE
+  tax_year: 2023
+  title: Mixed income with side expense
+  narrative: An employee earned €45529 plus €4281 from side freelancing. Side expenses
+    were €2269. Are those job-related? Yes.
+  question: Compute taxable income treating side expense as deductible only if job-related.
+  inputs:
+    gross_income: 49810
+    training_cost: 2269
+    is_training_job_related: true
+  meta:
+    difficulty: medium
+    scenario: mixed_income
+    decomposition_note: In a richer calculator this would split employment vs freelance
+      categories.
+- id: case_e922d894
+  jurisdiction: DE
+  tax_year: 2023
+  title: Freelancer with training expense
+  narrative: A freelancer earned €79244. Training cost €3444. Is the training job-related?
+    Yes.
+  question: Compute taxable income and state whether training is deductible.
+  inputs:
+    gross_income: 79244
+    training_cost: 3444
+    is_training_job_related: true
+  meta:
+    difficulty: easy
+    scenario: freelancer_training
+- id: case_26309b84
+  jurisdiction: DE
+  tax_year: 2023
+  title: Employee commuting allowance (placeholder mapping)
+  narrative: An employee earned €56884. Commute is 4 km one-way 197 workdays/year.
+    Commuting rate assumed €0.30/km.
+  question: Compute taxable income under the placeholder commute mapping (later replace
+    with commute rules).
+  inputs:
+    gross_income: 56884
+    training_cost: 473
+    is_training_job_related: true
+  meta:
+    difficulty: medium
+    scenario: employee_commute
+    commute_inputs:
+      distance_km_one_way: 4
+      work_days: 197
+      rate_per_km: 0.3
+      raw_commute_allowance: 472.79999999999995
+- id: case_15532b41
+  jurisdiction: DE
+  tax_year: 2023
+  title: Mixed income with side expense
+  narrative: An employee earned €45202 plus €12461 from side freelancing. Side expenses
+    were €999. Are those job-related? Yes.
+  question: Compute taxable income treating side expense as deductible only if job-related.
+  inputs:
+    gross_income: 57663
+    training_cost: 999
+    is_training_job_related: true
+  meta:
+    difficulty: medium
+    scenario: mixed_income
+    decomposition_note: In a richer calculator this would split employment vs freelance
+      categories.
+- id: case_35afbcbc
+  jurisdiction: DE
+  tax_year: 2023
+  title: Freelancer with training expense
+  narrative: A freelancer earned €84431. Training cost €2061. Is the training job-related?
+    Yes.
+  question: Compute taxable income and state whether training is deductible.
+  inputs:
+    gross_income: 84431
+    training_cost: 2061
+    is_training_job_related: true
+  meta:
+    difficulty: easy
+    scenario: freelancer_training
+- id: case_65f440c6
+  jurisdiction: DE
+  tax_year: 2023
+  title: Employee commuting allowance (placeholder mapping)
+  narrative: An employee earned €42737. Commute is 49 km one-way 203 workdays/year.
+    Commuting rate assumed €0.30/km.
+  question: Compute taxable income under the placeholder commute mapping (later replace
+    with commute rules).
+  inputs:
+    gross_income: 42737
+    training_cost: 4000
+    is_training_job_related: true
+  meta:
+    difficulty: medium
+    scenario: employee_commute
+    commute_inputs:
+      distance_km_one_way: 49
+      work_days: 203
+      rate_per_km: 0.3
+      raw_commute_allowance: 5968.2
+- id: case_b446f99d
+  jurisdiction: DE
+  tax_year: 2023
+  title: Mixed income with side expense
+  narrative: An employee earned €52192 plus €18752 from side freelancing. Side expenses
+    were €581. Are those job-related? No.
+  question: Compute taxable income treating side expense as deductible only if job-related.
+  inputs:
+    gross_income: 70944
+    training_cost: 581
+    is_training_job_related: false
+  meta:
+    difficulty: medium
+    scenario: mixed_income
+    decomposition_note: In a richer calculator this would split employment vs freelance
+      categories.
+- id: case_77a1b131
+  jurisdiction: DE
+  tax_year: 2023
+  title: Freelancer with training expense
+  narrative: A freelancer earned €46666. Training cost €1770. Is the training job-related?
+    No.
+  question: Compute taxable income and state whether training is deductible.
+  inputs:
+    gross_income: 46666
+    training_cost: 1770
+    is_training_job_related: false
+  meta:
+    difficulty: easy
+    scenario: freelancer_training
+- id: case_49d0d759
+  jurisdiction: DE
+  tax_year: 2023
+  title: Employee commuting allowance (placeholder mapping)
+  narrative: An employee earned €39978. Commute is 32 km one-way 164 workdays/year.
+    Commuting rate assumed €0.30/km.
+  question: Compute taxable income under the placeholder commute mapping (later replace
+    with commute rules).
+  inputs:
+    gross_income: 39978
+    training_cost: 3149
+    is_training_job_related: true
+  meta:
+    difficulty: medium
+    scenario: employee_commute
+    commute_inputs:
+      distance_km_one_way: 32
+      work_days: 164
+      rate_per_km: 0.3
+      raw_commute_allowance: 3148.7999999999997
+- id: case_9f9928a1
+  jurisdiction: DE
+  tax_year: 2023
+  title: Mixed income with side expense
+  narrative: An employee earned €68796 plus €15663 from side freelancing. Side expenses
+    were €1405. Are those job-related? Yes.
+  question: Compute taxable income treating side expense as deductible only if job-related.
+  inputs:
+    gross_income: 84459
+    training_cost: 1405
+    is_training_job_related: true
+  meta:
+    difficulty: medium
+    scenario: mixed_income
+    decomposition_note: In a richer calculator this would split employment vs freelance
+      categories.
+
+
+- id: case_commute_charity_001
+  jurisdiction: DE
+  tax_year: 2023
+  title: Employee with commute and charity donation
+  narrative: >
+    An employee earned €50,000, commuted 20,000 km in the year,
+    and donated €2,000 to charity. Training expenses are zero.
+  question: Compute taxable income applying commute and charity rules.
+  inputs:
+    gross_income: 50000
+    commute_km: 20000
+    charity_donation: 2000
+    training_cost: 0
+    is_training_job_related: false
+  meta:
+    difficulty: medium
+    scenario: commute_charity
+    note: This case should trigger both commute_deductible and charity_deductible nodes.
+

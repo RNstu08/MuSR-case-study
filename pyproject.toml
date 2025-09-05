@@ -1,0 +1,19 @@
+[project]
+name = "musr-case"                      # package name (pip metadata)
+version = "0.1.0"
+description = "MuSR-style soft reasoning synthetic data generator for Tax Law"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.6.0",
+  "pyyaml>=6.0.1",
+  "python-dotenv>=1.0.1",
+  "rich>=13.7.1"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]                          # look for packages under src/
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"

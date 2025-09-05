@@ -1,0 +1,76 @@
+{
+  "created_at": "2025-09-04T23:40:52.339240+00:00",
+  "n_items": 4,
+  "golden_accuracy": 1.0,
+  "soft_score_avg": 0.7088293650793651,
+  "brier_avg": 0.28811507936507935,
+  "structure": {
+    "plan_missing": 0,
+    "trace_missing": 0
+  },
+  "samples": [
+    {
+      "title": "Freelancer with training expense",
+      "scenario": "freelancer_training",
+      "golden": {
+        "correct": true,
+        "expected": 93542.0,
+        "predicted_raw": 93542.0,
+        "predicted_coerced": 93542.0,
+        "abs_err": 0.0
+      },
+      "soft": {
+        "soft_score": 0.8888888888888888,
+        "checked_steps": 9.0
+      },
+      "calib": {
+        "brier": 0.09888888888888889,
+        "avg_confidence": 0.9,
+        "accuracy": 0.8888888888888888,
+        "n_scored": 9
+      }
+    },
+    {
+      "title": "Employee commuting allowance (placeholder mapping)",
+      "scenario": "employee_commute",
+      "golden": {
+        "correct": true,
+        "expected": 77985.0,
+        "predicted_raw": 77985.0,
+        "predicted_coerced": 77985.0,
+        "abs_err": 0.0
+      },
+      "soft": {
+        "soft_score": 1.0,
+        "checked_steps": 7.0
+      },
+      "calib": {
+        "brier": 0.0,
+        "avg_confidence": 1.0,
+        "accuracy": 1,
+        "n_scored": 7
+      }
+    },
+    {
+      "title": "Mixed income with side expense",
+      "scenario": "mixed_income",
+      "golden": {
+        "correct": true,
+        "expected": 36633.0,
+        "predicted_raw": 36633.0,
+        "predicted_coerced": 36633.0,
+        "abs_err": 0.0
+      },
+      "soft": {
+        "soft_score": 0.375,
+        "checked_steps": 8.0
+      },
+      "calib": {
+        "brier": 0.625,
+        "avg_confidence": 1.0,
+        "accuracy": 0.375,
+        "n_scored": 8
+      }
+    }
+  ]
+}

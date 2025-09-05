@@ -1,0 +1,29 @@
+# src/musr_case/rules/de_2023.yaml
+# Minimal, readable "DSL" captured as YAML parameters for the 2023 German income tax basics we need.
+
+country: DE
+tax_year: 2023
+
+# Basic allowance (Grundfreibetrag) — using an approximate round number for demo purposes.
+basic_allowance_eur: 10908
+
+# Whether job-related training is deductible from income.
+training_job_related_is_deductible: true
+
+# Optional hard cap for training deductions (None = unlimited under this simple model).
+training_cap_eur: null
+
+# Which input keys our calculator expects (so schema is explicit and easy to extend).
+inputs:
+  gross_income_key: gross_income
+  training_cost_key: training_cost
+  training_relation_flag_key: is_training_job_related
+
+commute:
+  per_km_allowance_eur: 0.30
+  cap_eur: 4500
+
+special_expenses:
+  education_cap_eur: 6000
+  charity_deduction_rate: 0.20
+
