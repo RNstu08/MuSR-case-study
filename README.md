@@ -1,6 +1,3 @@
-
----
-
 # MuSR-Case: Synthetic Tax-Law Reasoning with MuSR-Style Datasets
 
 This repository implements an end-to-end **synthetic dataset generator** for **multistep soft reasoning** in the domain of **Tax Law**. It is inspired by the **MuSR paper** (Multi-step Soft Reasoning) and extends it with a **rule-driven calculator**, **structured plan/trace generation**, and **evaluation suite**. The system is designed to be **clear, auditable, and extensible**, so researchers and practitioners can adapt it for different tax regimes or reasoning-heavy domains.
@@ -13,7 +10,7 @@ This repository implements an end-to-end **synthetic dataset generator** for **m
 * Ground reasoning in **rule-based Tax DSLs** (currently German 2023).
 * Produce **MuSR-style outputs**: structured plans, reasoning traces, soft alternatives.
 * Support **step-level critique, repair, and calibration evaluation**.
-* Remain **provider-agnostic**: works with **Groq** (default), **Ollama**, **OpenAI**, or a local **mock**.
+* Keep the LLM **swappable**: **Groq** or a deterministic **mock** today, behind one small wrapper (`llm.py`) where another provider can be added.
 * Enable **easy extensibility**: add new jurisdictions by editing a YAML rule pack, no need to touch core logic.
 
 ---
@@ -33,7 +30,7 @@ Seed Cases (YAML) ──┐
                      │                               │
                      │                               └─► Planner (step plan: ops, inputs, confidences)
                      │
-                     └─► CoT Generator (LLM via Groq/Ollama/OpenAI)
+                     └─► CoT Generator (Groq LLM, or deterministic)
                                    │
                                    ├─► Soft Alternatives (MuSR-style probabilities)
                                    ├─► Validators (JSON, instruction, leakage)
@@ -41,10 +38,10 @@ Seed Cases (YAML) ──┐
                                                 │
                                  Validated Trace + Final Answer + Rationale
                                                 │
-                                 JSONL/Parquet Dataset + Metadata
+                                 JSONL Dataset + Metadata
                                                 │
                          Evaluation Suite (accuracy, soft-score, robustness,
-                         calibration, diversity, LLM-as-judge, fact recall)
+                         calibration, diversity, LLM-as-judge)
                                                 │
                     Report (report.json → report.md + dataset_card.md)
 ```
@@ -56,7 +53,7 @@ Seed Cases (YAML) ──┐
 ```
 musr-case/
 ├─ pyproject.toml             # dependencies
-├─ .env                       # provider + feature toggles
+├─ .env                       # provider + feature toggles (you create it; not in git)
 ├─ src/musr_case/
 │  ├─ config.py               # reads env + central config
 │  ├─ llm.py                  # unified LLM wrapper (Groq, mock fallback)
@@ -79,7 +76,7 @@ musr-case/
 │  │  ├─ diversity_eval.py    # distribution of scenarios
 │  │  ├─ structure_eval.py    # check plan/trace presence
 │  │  ├─ llm_judge.py         # Step G: optional faithfulness/relevance/clarity
-│  │  └─ run_all.py         # Step G: optional faithfulness/relevance/clarity
+│  │  └─ run_all.py           # runs all evaluators
 │  └─ datasets/
 │     └─ seeds_autogen.yaml   # generated seed cases
 ├─ scripts/
@@ -182,8 +179,8 @@ After running, you’ll find in `outputs/`:
 Controlled via `.env`:
 
 ```ini
-# Choose provider
-PROVIDER=groq
+# Choose provider: groq or mock (the default)
+LLM_PROVIDER=groq
 GROQ_API_KEY=your_key_here
 GROQ_MODEL=llama-3.1-8b-instant
 
@@ -194,11 +191,12 @@ MUSR_USE_LLM_CRITIQUE=1
 MUSR_USE_LLM_JUDGE=1
 ```
 
-Other supported providers:
+Supported providers:
 
-* `PROVIDER=ollama` (local inference)
-* `PROVIDER=openai` (requires OPENAI\_API\_KEY)
-* `PROVIDER=mock` (deterministic fallback, used for smoke tests)
+* `LLM_PROVIDER=groq` (needs `pip install groq` and `GROQ_API_KEY`)
+* `LLM_PROVIDER=mock` (deterministic, no network; the default, used for smoke tests)
+
+Other providers (Ollama, OpenAI) are not implemented; add one in `src/musr_case/llm.py`.
 
 ---
 
@@ -210,6 +208,7 @@ Other supported providers:
 python -m venv .venv
 . .venv\Scripts\Activate.ps1
 pip install -e .
+pip install groq   # only for LLM_PROVIDER=groq
 ```
 
 2. **Quick sanity check**
@@ -266,6 +265,18 @@ To adapt to new jurisdictions:
 * **Mock provider** was used during early smoke tests to validate schemas and flow without needing an API key.
 * For **final curated datasets**, Groq was used as provider (fast, free-tier available).
 * All LLM stages (Planner, CoT, Critique, Judge) are toggleable independently.
+
+---
+
+## ⚠️ Current state of the committed outputs
+
+* `outputs/dataset.jsonl` holds **4 generated items**, built from the 13 seed cases in
+  `src/musr_case/datasets/seeds_autogen.yaml`. Four items are a smoke test, not a benchmark: the scores in
+  `outputs/report.md` are not meant as results.
+* `outputs/report.md` was produced by an earlier version of the evaluators (it shows `predicted: None` next to
+  `correct: True`; the current `golden_eval.py` counts a missing prediction as wrong). Rerun step 4 to refresh it.
+* The QA scripts did their job on this set: `qa_dedupe_report.json` lists near-duplicate seed cases, and
+  `qa_leakage_report.json` flags items to review.
 
 ---
 
