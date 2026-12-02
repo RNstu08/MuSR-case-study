@@ -78,8 +78,14 @@ def main() -> None:
     md.append("partial-credit scoring and surgical repair of reasoning steps.\n")
 
     md.append("\n## Composition\n")                             # section: composition
-    md.append(f"- **Total cases:** {n}\n")                      # count
-    md.append("- **Scenarios:**\n")                             # scenarios list
+    ds_path = os.path.join("outputs", "dataset.jsonl")          # generated items
+    n_items = 0
+    if os.path.exists(ds_path):
+        with open(ds_path, "r", encoding="utf-8") as f:
+            n_items = sum(1 for line in f if line.strip())
+    md.append(f"- **Seed cases** (`src/musr_case/datasets/seeds_autogen.yaml`): {n}\n")
+    md.append(f"- **Generated items** (`outputs/dataset.jsonl`): {n_items}\n")
+    md.append("- **Scenarios** (seed cases):\n")                             # scenarios list
     for k, v in scenarios.items():                              # walk histogram
         md.append(f"  - {k}: {v}\n")                            # bullet
     md.append("- **Jurisdiction:** DE (extensible)\n")          # jurisdiction

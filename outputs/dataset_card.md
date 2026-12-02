@@ -5,8 +5,9 @@ _Generated: 2025-09-04T23:41:17.868593+00:00_
 This dataset supports evaluation of **multistep soft reasoning** (MuSR) in complex **Tax Law** scenarios. Each case includes a programmatic ground-truth calculator and a planner-aligned chain-of-thought to enable partial-credit scoring and surgical repair of reasoning steps.
 
 ## Composition
-- **Total cases:** 13
-- **Scenarios:**
+- **Seed cases** (`src/musr_case/datasets/seeds_autogen.yaml`): 13
+- **Generated items** (`outputs/dataset.jsonl`): 4
+- **Scenarios** (seed cases):
   - freelancer_training: 4
   - employee_commute: 4
   - mixed_income: 4
